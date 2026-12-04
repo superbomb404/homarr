@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 
 import { createHandlersAsync } from "@homarr/auth";
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { createLogger } from "@homarr/core/infrastructure/logs";
 import type { SupportedAuthProvider } from "@homarr/definitions";
 
@@ -57,13 +58,17 @@ const extractProvider = (req: NextRequest): SupportedAuthProvider | "unknown" =>
 const reqWithTrustedOrigin = (req: NextRequest): NextRequest => {
   const proto = req.headers.get("x-forwarded-proto");
   const host = req.headers.get("x-forwarded-host");
+  const url = new URL(req.url);
   if (!proto || !host) {
     logger.warn("Missing x-forwarded-proto or x-forwarded-host headers.");
-    return req;
+  } else {
+    const envOrigin = new URL(`${proto}://${host}`);
+    logger.debug(`Rewriting origin from ${url.origin} to ${envOrigin.origin}`);
+    url.protocol = envOrigin.protocol;
+    url.host = envOrigin.host;
   }
 
-  const envOrigin = `${proto}://${host}`;
-  const { href, origin } = req.nextUrl;
-  logger.debug(`Rewriting origin from ${origin} to ${envOrigin}`);
-  return new NextRequest(href.replace(origin, envOrigin), req);
+  // The App Router strips the mount path from its route-handler URL.
+  url.pathname = withHomarrBasePath(url.pathname);
+  return new NextRequest(url, req);
 };

@@ -47,14 +47,15 @@ function getBaseUrl() {
   return `http://127.0.0.1:${process.env.PORT ?? "3000"}`;
 }
 
-export const trpcPath = withHomarrBasePath("/api/trpc");
+export const trpcPath = "/api/trpc";
+export const publicTrpcPath = withHomarrBasePath(trpcPath);
 
 /**
  * Creates the full url for the trpc api endpoint
  * @returns
  */
 export function getTrpcUrl() {
-  return `${getBaseUrl()}${trpcPath}`;
+  return `${getBaseUrl()}${publicTrpcPath}`;
 }
 
 export const makeQueryClient = () => {

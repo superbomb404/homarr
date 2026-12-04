@@ -2,7 +2,7 @@ import { userAgent } from "next/server";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 
 import { appRouter, createTRPCContext } from "@homarr/api";
-import { trpcPath } from "@homarr/api/shared";
+import { publicTrpcPath, trpcPath } from "@homarr/api/shared";
 import { API_KEY_HEADER_NAME, getSessionFromApiKeyAsync } from "@homarr/auth/api-key";
 import { auth } from "@homarr/auth/next";
 import { ipAddressFromHeaders } from "@homarr/common/server";
@@ -46,7 +46,7 @@ const handler = auth(async (req) => {
   const session = apiKeySession ?? req.auth;
 
   const response = await fetchRequestHandler({
-    endpoint: trpcPath,
+    endpoint: new URL(req.url).pathname.startsWith(publicTrpcPath + "/") ? publicTrpcPath : trpcPath,
     router: appRouter,
     allowMethodOverride: true,
     // mcp-handler globally augments Request with `auth?: AuthInfo`, conflicting with NextAuth's `auth: Session | null`
