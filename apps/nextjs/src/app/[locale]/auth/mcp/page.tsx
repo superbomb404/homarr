@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Anchor, Button, Code, Divider, Group, NativeSelect, SimpleGrid, Stack, Text } from "@mantine/core";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { auth } from "@homarr/auth/next";
 import { sessionTokenCookieName } from "@homarr/auth/server";
 import type { SupportedLanguage } from "@homarr/translation";
@@ -91,7 +92,7 @@ export default async function McpConsentPage({ params, searchParams }: McpConsen
         <Text size="sm">{t("credential.breadth")}</Text>
         <Text size="sm">
           {t("credential.lifetime")}{" "}
-          <Anchor href={`/manage/users/${encodeURIComponent(session.user.id)}/general`} size="sm">
+          <Anchor href={withHomarrBasePath(`/manage/users/${encodeURIComponent(session.user.id)}/general`)} size="sm">
             {t("credential.manageConnections")}
           </Anchor>
         </Text>
@@ -128,7 +129,7 @@ export default async function McpConsentPage({ params, searchParams }: McpConsen
 
       <Divider />
 
-      <form method="post" action="/api/mcp/oauth/authorize" aria-describedby="mcp-decision-hint">
+      <form method="post" action={withHomarrBasePath("/api/mcp/oauth/authorize")} aria-describedby="mcp-decision-hint">
         <input type="hidden" name="pending" value={consent.pendingId} />
         <input type="hidden" name="consentToken" value={consent.consentToken} />
         <Stack gap="sm">

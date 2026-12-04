@@ -30,6 +30,7 @@ import {
 } from "@tabler/icons-react";
 import type { DataTableColumn, DataTableSortStatus } from "mantine-datatable";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { RouterOutputs } from "@homarr/api";
 import { clientApi } from "@homarr/api/client";
 import { invariantTechnicalLabels } from "@homarr/definitions";
@@ -324,7 +325,7 @@ export default function DockerWidget({
     [confirmRemoval, removeContainer, restartContainer, startContainer, stopContainer],
   );
   const handleOpenLogs = useCallback(
-    (container: DockerContainer) => window.location.assign(createContainerLogsPath(container)),
+    (container: DockerContainer) => window.location.assign(withHomarrBasePath(createContainerLogsPath(container))),
     [],
   );
   const handleAddToHomarr = useCallback(

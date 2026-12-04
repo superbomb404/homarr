@@ -4,6 +4,7 @@ import type { McpServer } from "@modelcontextprotocol/server";
 import { ResourceTemplate } from "@modelcontextprotocol/server";
 import { z } from "zod/v4";
 
+import { withoutHomarrBasePath } from "@homarr/common/base-path";
 import type { McpTool } from "@homarr/api/mcp";
 import { createTRPCContext, mcpRouter } from "@homarr/api/mcp";
 import { API_KEY_HEADER_NAME, getSessionFromApiKeyAsync } from "@homarr/auth/api-key";
@@ -254,12 +255,12 @@ function jsonErrorResponse(status: number, body: Record<string, string>, extraHe
 
 const getOAuthChallenge = (req: NextRequest) => {
   const baseUrl = getMcpBaseUrl(req.headers);
-  const resourcePath = removeTrailingSlash(new URL(req.url).pathname);
+  const resourcePath = removeTrailingSlash(withoutHomarrBasePath(new URL(req.url).pathname));
   return `Bearer resource_metadata="${baseUrl}/.well-known/oauth-protected-resource${resourcePath}", scope="mcp:tools:read"`;
 };
 
 export const handleMcpRequest = async (req: NextRequest) => {
-  const pathname = new URL(req.url).pathname;
+  const pathname = withoutHomarrBasePath(new URL(req.url).pathname);
   if (pathname.endsWith("/sse") || pathname.endsWith("/message")) {
     return jsonErrorResponse(410, {
       error: "transport_removed",

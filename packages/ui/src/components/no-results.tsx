@@ -1,3 +1,4 @@
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { ReactNode } from "react";
 import { Anchor, Card, Stack, Text } from "@mantine/core";
 
@@ -27,7 +28,7 @@ export const NoResults = ({ icon: Icon, title, description, action }: NoResultsP
             {description}
           </Text>
         )}
-        {action && !action.hidden && <Anchor href={action.href}>{action.label}</Anchor>}
+        {action && !action.hidden && <Anchor href={withHomarrBasePath(action.href)}>{action.label}</Anchor>}
       </Stack>
     </Card>
   );

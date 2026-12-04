@@ -1,5 +1,6 @@
 import { memo } from "react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { customJsxTablerIconNames, customJsxTablerIconSpriteBasePath } from "@homarr/custom-widgets/tabler-icons";
 
 export const SAFE_TABLER_ICON_NAMES = customJsxTablerIconNames;
@@ -41,7 +42,7 @@ export const SafeTablerIcon = memo(function SafeTablerIcon(props: Record<string,
       aria-hidden="true"
       focusable="false"
     >
-      <use href={`${customJsxTablerIconSpriteBasePath}/${sprite}.svg#${symbol}`} />
+      <use href={withHomarrBasePath(`${customJsxTablerIconSpriteBasePath}/${sprite}.svg#${symbol}`)} />
     </svg>
   );
 });

@@ -1,5 +1,6 @@
 import { isIP } from "net";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { auth } from "@homarr/auth/next";
 import { sessionTokenCookieName } from "@homarr/auth/server";
 
@@ -30,11 +31,11 @@ export function consentDecisionError(request: Request, error: string, error_desc
   if (!native) return oauthError(error, error_description, status);
   const reason: McpConsentNativeErrorReason =
     error === "access_denied" || error === "server_error" ? error : "invalid_request";
-  return new Response(null, { status: 303, headers: { Location: `/auth/mcp/error?reason=${reason}` } });
+  return localRedirect(`/auth/mcp/error?reason=${reason}`);
 }
 
 export function localRedirect(path: string) {
-  return new Response(null, { status: 303, headers: { Location: path } });
+  return new Response(null, { status: 303, headers: { Location: withHomarrBasePath(path) } });
 }
 
 export function protectResponse(response: Response) {

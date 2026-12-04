@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Anchor, Center, Divider, Group, Loader, Text, ThemeIcon } from "@mantine/core";
 import { IconBuildingStore } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { IntegrationKind } from "@homarr/definitions";
 import { isHttpIntegrationKind } from "@homarr/definitions";
 import { useI18n } from "@homarr/translation/client";
@@ -135,7 +136,7 @@ export function WorkshopWidgetSection({
         />
       ))}
       <Anchor
-        href="/manage/custom-widgets/workshop"
+        href={withHomarrBasePath("/manage/custom-widgets/workshop")}
         target="_blank"
         rel="noopener noreferrer"
         size="xs"

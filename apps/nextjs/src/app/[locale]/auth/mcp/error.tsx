@@ -3,6 +3,7 @@
 import { Alert, Button, Group, Stack, Text } from "@mantine/core";
 import { IconExclamationCircle } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useI18n } from "@homarr/translation/client";
 
 export default function McpConsentError({ retry }: { retry: () => void }) {
@@ -24,7 +25,7 @@ export default function McpConsentError({ retry }: { retry: () => void }) {
         <Button type="button" variant="default" mih={44} onClick={retry}>
           {t("reload")}
         </Button>
-        <Button component="a" href="/" variant="subtle" mih={44}>
+        <Button component="a" href={withHomarrBasePath("/")} variant="subtle" mih={44}>
           {t("returnHome")}
         </Button>
       </Group>

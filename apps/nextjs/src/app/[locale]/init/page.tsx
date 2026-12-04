@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { getOnboardingClaimTokenFromCookieHeader, isOnboardingClaimValidAsync } from "@homarr/api/onboarding-claim";
 import { normalizeOnboardingStep } from "@homarr/api/onboarding-step";
 import { auth } from "@homarr/auth/next";
@@ -66,7 +67,7 @@ export default async function InitPage() {
         workshopApiUrl,
         workshopUrl: workshopWebUrl,
         serverOrigin: baseUrl,
-        mcpEndpoint: `${baseUrl}/api/mcp`,
+        mcpEndpoint: `${baseUrl}${withHomarrBasePath("/api/mcp")}`,
         canConfigurePrivileged,
         hasUsers: Boolean(firstUser),
         initialBoard: initialBoard ?? null,

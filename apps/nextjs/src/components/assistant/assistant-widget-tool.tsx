@@ -7,6 +7,7 @@ import { IconAlertTriangle, IconCheck, IconSettings } from "@tabler/icons-react"
 import { ErrorBoundary } from "react-error-boundary";
 import type { FallbackProps } from "react-error-boundary";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { clientApi } from "@homarr/api/client";
 import { useSession } from "@homarr/auth/client";
 import { getWidgetName } from "@homarr/definitions";
@@ -267,7 +268,7 @@ const AssistantConfigureWidgetToolContent = ({
                 {t("connectIntegration")}
               </Button>
             ) : (
-              <Button component="a" href="/manage/integrations" size="compact-sm" variant="light">
+              <Button component="a" href={withHomarrBasePath("/manage/integrations")} size="compact-sm" variant="light">
                 {t("manageIntegrations")}
               </Button>
             )}

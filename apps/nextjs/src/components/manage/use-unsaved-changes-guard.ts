@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
+import { withoutHomarrBasePath } from "@homarr/common/base-path";
 import { useConfirmModal } from "@homarr/modals";
 import { useI18n } from "@homarr/translation/client";
 import { registerUnsavedChangesGuard } from "./unsaved-changes-guard";
@@ -28,7 +29,7 @@ export function useUnsavedChangesGuard(isDirty: boolean, options: UnsavedChanges
         title: tConfirmLeave("title"),
         children: tConfirmLeave("message"),
         confirmProps: { children: tCommon("action.discard") },
-        onConfirm: () => router.push(href),
+        onConfirm: () => router.push(withoutHomarrBasePath(href)),
       },
       {
         onClose: () => {

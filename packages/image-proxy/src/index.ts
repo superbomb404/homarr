@@ -1,6 +1,7 @@
 import { createHmac, hkdfSync, randomUUID } from "node:crypto";
 import { setImmediate } from "node:timers/promises";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { formatBytes } from "@homarr/common";
 import { env } from "@homarr/common/env";
 import { decryptSecret, encryptSecret, readBoundedResponseAsync, verifyKeyedFingerprint } from "@homarr/common/server";
@@ -159,7 +160,7 @@ export class ImageProxy {
   }
 
   private createImageUrl(id: string): string {
-    return `/api/image-proxy/${id}`;
+    return withHomarrBasePath(`/api/image-proxy/${id}`);
   }
 
   private getPersistentImageRedirect(id: string): ForwardImageResult {

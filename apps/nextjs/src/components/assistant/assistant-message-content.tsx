@@ -31,6 +31,7 @@ import remarkDirective from "remark-directive";
 import remarkGfm from "remark-gfm";
 import { useRouter } from "next/navigation";
 
+import { withHomarrBasePath, withoutHomarrBasePath } from "@homarr/common/base-path";
 import { clientApi } from "@homarr/api/client";
 import { useI18n } from "@homarr/translation/client";
 
@@ -107,7 +108,7 @@ const MarkdownLink = ({ href, children, onClick, onMouseEnter, ...props }: Compo
 
   return (
     <a
-      href={href}
+      href={withHomarrBasePath(href)}
       target={httpLink ? "_blank" : undefined}
       rel={httpLink ? "noreferrer" : undefined}
       {...props}
@@ -122,7 +123,7 @@ const MarkdownLink = ({ href, children, onClick, onMouseEnter, ...props }: Compo
         const internalHref = getInternalAssistantHref(href);
         if (!internalHref) return;
         event.preventDefault();
-        router.push(internalHref);
+        router.push(withoutHomarrBasePath(internalHref));
       }}
     >
       {children}

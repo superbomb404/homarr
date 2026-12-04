@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dispatch, FormEventHandler, SetStateAction } from "react";
 import type { UseFormReturnType } from "@mantine/form";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { clientApi } from "@homarr/api/client";
 import { formatCustomWidgetImportIssues, parseCustomWidgetAiResponse } from "@homarr/custom-widgets/core";
 import type { CustomWidgetFormValues } from "@homarr/custom-widgets/workbench";
@@ -156,7 +157,7 @@ export function useCustomWidgetFormActions(input: FormActionsInput) {
         input.form.resetDirty();
         input.documentStore.markSaved(values);
         await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
-        window.location.assign(`${result.managementPath}?created=1`);
+        window.location.assign(withHomarrBasePath(`${result.managementPath}?created=1`));
       } else if (input.definitionId) {
         await updateMutation.mutateAsync({
           id: input.definitionId,

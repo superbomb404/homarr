@@ -7,7 +7,7 @@ import { Anchor, Button, Card, Code, Collapse, Divider, PasswordInput, Stack, Te
 import { useDisclosure } from "@mantine/hooks";
 import { z } from "zod/v4";
 
-import { withHomarrBasePath } from "@homarr/common/base-path";
+import { withHomarrBasePath, withoutHomarrBasePath } from "@homarr/common/base-path";
 import { signIn } from "@homarr/auth/client";
 import { revalidatePathActionAsync } from "@homarr/common/client";
 import type { UseFormReturnType } from "@homarr/form";
@@ -72,7 +72,7 @@ export const LoginForm = ({ providers, oidcClientName, isOidcAutoLoginEnabled, c
 
       // Redirect to the callback URL if the response is defined and comes from a credentials provider (ldap or credentials). oidc is redirected automatically.
       await revalidatePathActionAsync("/");
-      router.push(sanitizeRedirectionUrl(callbackUrl));
+      router.push(withoutHomarrBasePath(sanitizeRedirectionUrl(callbackUrl)));
     },
     [t, router, callbackUrl],
   );

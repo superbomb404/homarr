@@ -1,5 +1,6 @@
 import { Anchor, AppShellMain, Center, Flex, Group, Image, Text, Title } from "@mantine/core";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { TablerIcon } from "@homarr/ui";
 
 import { fullHeightWithoutHeaderAndFooter } from "~/constants";
@@ -26,12 +27,12 @@ export const BoardNotFound = ({ icon: Icon, title, description, link, notice }: 
         <Center h={fullHeightWithoutHeaderAndFooter}>
           <Flex direction="column" align="center" ta="center">
             <Group gap="sm" justify="center">
-              {"src" in Icon ? <Image fit="fill" h={48} w={48} src={Icon.src} alt={Icon.alt} /> : <Icon size={32} />}
+              {"src" in Icon ? <Image fit="fill" h={48} w={48} src={withHomarrBasePath(Icon.src)} alt={Icon.alt} /> : <Icon size={32} />}
 
               <Title>{title}</Title>
             </Group>
             <Text>{description}</Text>
-            <Anchor href={link.href}>{link.label}</Anchor>
+            <Anchor href={withHomarrBasePath(link.href)}>{link.label}</Anchor>
             <Text c="dimmed">{notice}</Text>
           </Flex>
         </Center>

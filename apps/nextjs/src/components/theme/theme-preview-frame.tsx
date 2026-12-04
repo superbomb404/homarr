@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Alert, Box, Text } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useI18n } from "@homarr/translation/client";
 
 import type { ThemePreviewMessage } from "./theme-preview-context";
@@ -71,7 +72,7 @@ export const ThemePreviewFrame = ({
           ref={frame}
           title={t("previewFrame")}
           sandbox="allow-same-origin allow-scripts allow-forms"
-          src={source}
+          src={withHomarrBasePath(source)}
           onLoad={() => frame.current?.contentWindow?.postMessage(latest.current, window.location.origin)}
           style={{
             display: "block",

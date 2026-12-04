@@ -37,6 +37,7 @@ import {
   IconWorld,
 } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { clientApi } from "@homarr/api/client";
 import { revalidatePathActionAsync } from "@homarr/common/client";
 import { useI18n } from "@homarr/translation/client";
@@ -73,7 +74,7 @@ export function McpInstructions({ baseUrl, hasApiKeys, toolGroups, onApiKeyCreat
     setNewApiKey(null);
     await revalidatePathActionAsync("/manage/tools/api");
   }, []);
-  const mcpUrl = `${baseUrl}/api/mcp`;
+  const mcpUrl = `${baseUrl}${withHomarrBasePath("/api/mcp")}`;
   const normalizedToolSearch = toolSearch.trim().toLowerCase();
   const filteredToolGroups = useMemo(() => {
     if (!normalizedToolSearch) return toolGroups;

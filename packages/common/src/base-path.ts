@@ -13,3 +13,11 @@ export const withHomarrBasePath = (path: string): string => {
   if (pathname === homarrBasePath || pathname?.startsWith(homarrBasePath + "/")) return path;
   return homarrBasePath + path;
 };
+
+/** Removes the public prefix before passing a route to Next.js navigation, which adds it back. */
+export const withoutHomarrBasePath = (url: string): string => {
+  if (!homarrBasePath || !url.startsWith(homarrBasePath)) return url;
+  const remainder = url.slice(homarrBasePath.length);
+  if (!remainder || remainder.startsWith("?") || remainder.startsWith("#")) return "/" + remainder;
+  return remainder.startsWith("/") && !remainder.startsWith("//") ? remainder : url;
+};

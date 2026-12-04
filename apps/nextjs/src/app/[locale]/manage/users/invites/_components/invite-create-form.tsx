@@ -6,6 +6,7 @@ import { Anchor, Button, CopyButton, Group, Mark, Stack, Text } from "@mantine/c
 import { DateTimePicker } from "@mantine/dates";
 import dayjs from "dayjs";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { RouterOutputs } from "@homarr/api";
 import { clientApi } from "@homarr/api/client";
 import { invariantTechnicalLabels } from "@homarr/definitions";
@@ -134,5 +135,5 @@ const bold = (children: ReactNode) => <b>{children}</b>;
 
 const createInviteUrl = ({ id, token }: CreatedInvite) => {
   const path = `/auth/invite/${id}?token=${token}`;
-  return new URL(path, window.location.origin).toString();
+  return new URL(withHomarrBasePath(path), window.location.origin).toString();
 };

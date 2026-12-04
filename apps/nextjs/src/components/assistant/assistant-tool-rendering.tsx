@@ -20,6 +20,7 @@ import {
 import { IconCheck, IconChevronDown, IconLink, IconRobot, IconX } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 
+import { withHomarrBasePath, withoutHomarrBasePath } from "@homarr/common/base-path";
 import { isRecord } from "@homarr/common";
 import { showErrorNotification } from "@homarr/notifications";
 import { useI18n } from "@homarr/translation/client";
@@ -183,16 +184,16 @@ const ToolResultNavigation = ({ result }: { result: unknown }) => {
         <Button
           key={`${link.translationKey}-${link.href}`}
           component="a"
-          href={link.href}
+          href={withHomarrBasePath(link.href)}
           size="compact-xs"
           variant="light"
           leftSection={<IconLink size={13} aria-hidden />}
-          onMouseEnter={() => router.prefetch(link.href)}
-          onFocus={() => router.prefetch(link.href)}
+          onMouseEnter={() => router.prefetch(withoutHomarrBasePath(link.href))}
+          onFocus={() => router.prefetch(withoutHomarrBasePath(link.href))}
           onClick={(event) => {
             if (hasModifiedLinkClick(event)) return;
             event.preventDefault();
-            router.push(link.href);
+            router.push(withoutHomarrBasePath(link.href));
           }}
         >
           {t(link.translationKey)}

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Anchor, Badge, Breadcrumbs, Text } from "@mantine/core";
 import { IconHomeFilled } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { TranslationKeys } from "@homarr/translation";
 import { useI18n } from "@homarr/translation/client";
 
@@ -95,7 +96,7 @@ export const DynamicBreadcrumb = ({
       <Badge
         styles={{ root: { cursor: "pointer" } }}
         component={"a"}
-        href={customHomeLink}
+        href={withHomarrBasePath(customHomeLink)}
         leftSection={<IconHomeFilled size="1rem" />}
         variant="default"
         tt="initial"
@@ -142,7 +143,7 @@ export const DynamicBreadcrumb = ({
         }
 
         return (
-          <Anchor key={href} href={href}>
+          <Anchor key={href} href={withHomarrBasePath(href)}>
             {label}
           </Anchor>
         );

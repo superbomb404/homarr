@@ -1,6 +1,7 @@
 import { Alert, Button, Stack, Text } from "@mantine/core";
 import { IconExclamationCircle } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { getI18n } from "@homarr/translation/server";
 
 import type { McpConsentNativeErrorReason, McpConsentResult } from "~/app/api/mcp/oauth/_grant";
@@ -25,7 +26,7 @@ export const ConsentProblem = async ({ reason }: { reason: ConsentProblemReason 
         <Text size="sm">{t(`error.${reason}.description`)}</Text>
       </Alert>
       <Text size="sm">{t("error.freshStart")}</Text>
-      <Button component="a" href="/" variant="default" mih={44}>
+      <Button component="a" href={withHomarrBasePath("/")} variant="default" mih={44}>
         {t("returnHome")}
       </Button>
     </Stack>
