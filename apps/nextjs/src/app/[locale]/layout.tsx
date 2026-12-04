@@ -68,7 +68,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
   ]);
   const { appName, faviconImageUrl, logoImageUrl } = serverSettings.branding;
   const logo = withHomarrBasePath(logoImageUrl ?? "/logo/logo.png");
-  const favicon = faviconImageUrl ?? logo;
+  const favicon = withHomarrBasePath(faviconImageUrl ?? logo);
   const description = t("description");
 
   return {

@@ -26,7 +26,13 @@
       ],
       "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "!.next/standalone/**", "next-env.d.ts"],
       "dependsOn": ["^build"],
-      "env": ["SKIP_ENV_VALIDATION", "TURBO_PLATFORM", "NEXT_DEPLOYMENT_ID", "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"]
+      "env": [
+        "SKIP_ENV_VALIDATION",
+        "TURBO_PLATFORM",
+        "NEXT_DEPLOYMENT_ID",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+        "NEXT_PUBLIC_HOMARR_BASE_PATH"
+      ]
     },
     "build:dependencies": {
       "dependsOn": ["build:compiled"],

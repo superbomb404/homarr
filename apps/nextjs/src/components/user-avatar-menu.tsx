@@ -19,6 +19,7 @@ import type { RouterOutputs } from "@homarr/api";
 import { signOut, useSession } from "@homarr/auth/client";
 import { constructBoardPermissions } from "@homarr/auth/shared";
 import { useOptionalBoard } from "@homarr/boards/context";
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { hotkeys, invariantTechnicalLabels } from "@homarr/definitions";
 import { useModalAction } from "@homarr/modals";
 import { useI18n } from "@homarr/translation/client";
@@ -57,7 +58,7 @@ export const UserAvatarMenu = ({ children, availableUpdates, isDockerEnabled, bo
   const assistant = useOptionalHomarrAssistant();
 
   const handleSignout = useCallback(async () => {
-    const redirectUrl = logoutUrl ?? "/auth/login";
+    const redirectUrl = logoutUrl ?? withHomarrBasePath("/auth/login");
     // Session cache invalidation must not reload over the provider logout navigation.
     logoutRedirectInProgress.current = true;
     try {
