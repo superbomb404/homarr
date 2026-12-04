@@ -1,5 +1,6 @@
 "use client";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useMemo } from "react";
 import type { ComponentProps } from "react";
 import { useComputedColorScheme } from "@mantine/core";
@@ -12,7 +13,7 @@ export function ScalarApiReference() {
   const colorScheme = useComputedColorScheme("light");
   const configuration = useMemo<ComponentProps<typeof ApiReferenceReact>["configuration"]>(
     () => ({
-      url: "/api/openapi?format=scalar",
+      url: withHomarrBasePath("/api/openapi?format=scalar"),
       layout: "classic",
       theme: "alternate",
       showSidebar: false,

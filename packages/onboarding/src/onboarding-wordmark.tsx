@@ -1,5 +1,6 @@
 "use client";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { lazy, Suspense } from "react";
 
 import classes from "./onboarding-studio.module.css";
@@ -36,7 +37,7 @@ export const OnboardingWordmark = ({
   const shouldRenderDefaultWordmark = showAppLogo && showAppName && !logoImageUrl && resolvedAppName === "Homarr";
 
   if (hasVisibilityControls && !shouldRenderDefaultWordmark) {
-    const visibleLogoImageUrl = showAppLogo ? (logoImageUrl ?? "/logo/logo.png") : undefined;
+    const visibleLogoImageUrl = showAppLogo ? withHomarrBasePath(logoImageUrl ?? "/logo/logo.png") : undefined;
     if (!visibleLogoImageUrl && !showAppName) return null;
 
     return (

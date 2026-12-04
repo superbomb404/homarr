@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Alert, Button, Card, Group, Stack, Text, Title } from "@mantine/core";
 import { IconAlertTriangle, IconDatabaseExport, IconDownload } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useI18n } from "@homarr/translation/client";
 
 import { DangerousActionConfirmation } from "~/components/backup/dangerous-action-confirmation";
@@ -20,7 +21,7 @@ export const BackupExportCard = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch("/api/backup/export");
+      const response = await fetch(withHomarrBasePath("/api/backup/export"));
       if (!response.ok) {
         const errorMessage = await response.json().then(
           (data) => data.error,

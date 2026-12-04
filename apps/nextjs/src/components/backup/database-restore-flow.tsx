@@ -8,6 +8,7 @@ import { IconAlertTriangle, IconArrowRight, IconCheck, IconFileZip, IconUpload, 
 
 import "@mantine/dropzone/styles.css"; // oxlint-disable-line import/no-unassigned-import
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useByteFormatter } from "@homarr/settings";
 import { useI18n } from "@homarr/translation/client";
 
@@ -59,7 +60,7 @@ const waitAsync = (durationMs: number, signal: AbortSignal) =>
   });
 
 const requestServerReadinessAsync = async (signal: AbortSignal) => {
-  const response = await fetch("/api/health/ready", { cache: "no-store", signal });
+  const response = await fetch(withHomarrBasePath("/api/health/ready"), { cache: "no-store", signal });
   return response.ok;
 };
 
@@ -164,9 +165,9 @@ export const DatabaseRestoreFlow = ({ variant = "card", onRestoreComplete }: Dat
       if (result === "ready") {
         if (destination === "/auth/login") {
           setStep("complete");
-          redirectTimerRef.current = window.setTimeout(() => window.location.assign(destination), 2000);
+          redirectTimerRef.current = window.setTimeout(() => window.location.assign(withHomarrBasePath(destination)), 2000);
         } else if (destination) {
-          window.location.assign(destination);
+          window.location.assign(withHomarrBasePath(destination));
         } else {
           window.location.reload();
         }
@@ -182,7 +183,7 @@ export const DatabaseRestoreFlow = ({ variant = "card", onRestoreComplete }: Dat
       window.clearTimeout(redirectTimerRef.current);
       redirectTimerRef.current = null;
     }
-    window.location.assign("/auth/login");
+    window.location.assign(withHomarrBasePath("/auth/login"));
   }, []);
 
   const handleConfirm = useCallback(async () => {
@@ -198,7 +199,7 @@ export const DatabaseRestoreFlow = ({ variant = "card", onRestoreComplete }: Dat
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const response = await fetch("/api/backup/import", { method: "POST", body: formData });
+      const response = await fetch(withHomarrBasePath("/api/backup/import"), { method: "POST", body: formData });
       const data = (await response.json().catch(() => null)) as {
         error?: unknown;
         homeBoardName?: unknown;

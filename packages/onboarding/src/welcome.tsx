@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Alert, Button, Group, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconArrowRight, IconDatabaseImport } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { clientApi } from "@homarr/api/client";
 import { revalidatePathActionAsync } from "@homarr/common/client";
 import { showErrorNotification } from "@homarr/notifications";
@@ -54,7 +55,7 @@ export const Welcome = ({ environment, sqliteRestore }: OnboardingStudioProps) =
     setClaimPending(true);
     setClaimError(null);
     try {
-      const response = await fetch("/api/onboarding/claim", { method: "POST" });
+      const response = await fetch(withHomarrBasePath("/api/onboarding/claim"), { method: "POST" });
       if (!response.ok) {
         const body = (await response.json().catch(() => null)) as { code?: unknown } | null;
         throw new Error(getClaimError(body?.code));

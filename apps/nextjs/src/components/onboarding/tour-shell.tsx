@@ -8,6 +8,7 @@ import { OnboardingTour } from "@gfazioli/mantine-onboarding-tour";
 import { Button, Center, Group, Image, Kbd, Text } from "@mantine/core";
 import type { FloatingPosition } from "@mantine/core";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useSettings } from "@homarr/settings";
 import { useCurrentLocale, useI18n } from "@homarr/translation/client";
 
@@ -223,7 +224,7 @@ export const TourShell = ({
           {stepIndexFromController(controller) === 0 && (
             <Center py="xs">
               <Image
-                src={branding.logoImageUrl ?? "/logo/logo.png"}
+                src={withHomarrBasePath(branding.logoImageUrl ?? "/logo/logo.png")}
                 alt={`${branding.appName} logo`}
                 w={64}
                 h={64}

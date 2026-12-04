@@ -15,6 +15,7 @@ import {
 import dynamic from "next/dynamic";
 import { useHotkeys } from "@mantine/hooks";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { hotkeys } from "@homarr/definitions";
 import { useRegisterSpotlightContextResults } from "@homarr/spotlight";
 import { useI18n } from "@homarr/translation/client";
@@ -60,7 +61,7 @@ const DeferredAssistantSpotlight = ({ sendPrompt }: Pick<AssistantContextValue, 
     () => ({
       id: "homarr-assistant",
       name: t("spotlight"),
-      icon: "/logo/logo.png",
+      icon: withHomarrBasePath("/logo/logo.png"),
       description: t("spotlightDescription"),
       alwaysVisible: true,
       placement: "fallback" as const,

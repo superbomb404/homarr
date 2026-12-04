@@ -11,6 +11,7 @@ import { db } from "@homarr/db";
 const logger = createLogger({ module: "websocketMain" });
 
 const wss = new WebSocketServer({
+  host: process.env.HOMARR_WEBSOCKET_HOST,
   port: 3001,
 });
 wss.on("error", (error) => {

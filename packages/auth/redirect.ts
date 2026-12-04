@@ -1,6 +1,7 @@
 import type { ReadonlyHeaders } from "next/dist/server/web/spec-extension/adapters/headers";
 
 import { extractBaseUrlFromHeaders } from "@homarr/common";
+import { withHomarrBasePath } from "@homarr/common/base-path";
 
 /**
  * The redirect_uri is constructed to work behind a reverse proxy. It is constructed from the headers x-forwarded-proto and x-forwarded-host.
@@ -14,12 +15,12 @@ export const createRedirectUri = (
   fallbackProtocol: "http" | "https" = "http",
 ) => {
   if (!headers) {
-    return pathname;
+    return withHomarrBasePath(pathname);
   }
 
   const baseUrl = extractBaseUrlFromHeaders(headers, fallbackProtocol);
 
   const path = pathname.startsWith("/") ? pathname : `/${pathname}`;
 
-  return `${baseUrl}${path}`;
+  return `${baseUrl}${withHomarrBasePath(path)}`;
 };

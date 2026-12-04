@@ -7,6 +7,7 @@ import { Anchor, Button, Card, Code, Collapse, Divider, PasswordInput, Stack, Te
 import { useDisclosure } from "@mantine/hooks";
 import { z } from "zod/v4";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { signIn } from "@homarr/auth/client";
 import { revalidatePathActionAsync } from "@homarr/common/client";
 import type { UseFormReturnType } from "@homarr/form";
@@ -92,7 +93,7 @@ export const LoginForm = ({ providers, oidcClientName, isOidcAutoLoginEnabled, c
       await signIn(provider, {
         ...options,
         redirect: false,
-        callbackUrl: new URL(callbackUrl, window.location.href).href,
+        callbackUrl: new URL(withHomarrBasePath(sanitizeRedirectionUrl(callbackUrl)), window.location.href).href,
       })
         .then((response) => onSuccess(provider, response))
         .catch(onError);

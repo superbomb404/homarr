@@ -1,3 +1,4 @@
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { defaultShouldDehydrateQuery, QueryClient } from "@tanstack/react-query";
 
 import { queryCacheDefaultStaleTimeMs } from "./query-cache";
@@ -46,7 +47,7 @@ function getBaseUrl() {
   return `http://127.0.0.1:${process.env.PORT ?? "3000"}`;
 }
 
-export const trpcPath = "/api/trpc";
+export const trpcPath = withHomarrBasePath("/api/trpc");
 
 /**
  * Creates the full url for the trpc api endpoint

@@ -1,5 +1,6 @@
 "use client";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { UnstyledButton } from "@mantine/core";
@@ -38,7 +39,7 @@ export const PlayableLobster = ({
       try {
         const [{ createLobsterScene }, response] = await Promise.all([
           import("./scene"),
-          fetch("/logo/homarr.svg", { signal: controller.signal }),
+          fetch(withHomarrBasePath("/logo/homarr.svg"), { signal: controller.signal }),
         ]);
         if (!response.ok || !host.current) return;
         const svg = await response.text();
@@ -144,7 +145,7 @@ export const PlayableLobster = ({
       onKeyDown={keyDown}
     >
       <span className={classes.canvas} ref={host} aria-hidden="true">
-        {!ready && <img src="/logo/logo.png" alt="" draggable={false} className={classes.fallback} />}
+        {!ready && <img src={withHomarrBasePath("/logo/logo.png")} alt="" draggable={false} className={classes.fallback} />}
       </span>
     </UnstyledButton>
   );

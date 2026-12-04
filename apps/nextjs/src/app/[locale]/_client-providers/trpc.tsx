@@ -20,6 +20,7 @@ import type { SuperJSONResult } from "superjson";
 
 import { TRPCClientError } from "@trpc/client";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { AppRouter } from "@homarr/api";
 import { clientApi } from "@homarr/api/client";
 import {
@@ -64,7 +65,7 @@ const constructWebsocketUrl = () => {
     return `${getWebSocketProtocol()}://${window.location.hostname}:3001/websockets`;
   }
 
-  return `${getWebSocketProtocol()}://${window.location.hostname}:${window.location.port}/websockets`;
+  return `${getWebSocketProtocol()}://${window.location.host}${withHomarrBasePath("/websockets")}`;
 };
 
 export function TRPCReactProvider({ children, demoReadOnly }: PropsWithChildren<{ demoReadOnly: boolean }>) {

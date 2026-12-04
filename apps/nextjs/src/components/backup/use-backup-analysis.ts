@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useTiks } from "@rexa-developer/tiks/react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useI18n } from "@homarr/translation/client";
 
 import type { BackupAnalysis, MigrationFile, MigrationStatus } from "./types";
@@ -24,7 +25,7 @@ const getAppliedMigrationCount = (db: any): number => {
 };
 
 const fetchMigrations = async (): Promise<MigrationFile[]> => {
-  const res = await fetch("/api/backup/migrations");
+  const res = await fetch(withHomarrBasePath("/api/backup/migrations"));
   if (!res.ok) throw new Error("Failed to fetch migration files from server");
   const data = await res.json();
   return data.migrations ?? [];
@@ -81,7 +82,7 @@ export const useBackupAnalysis = () => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           import("sql.js").then((m: any) => m.default),
           fetchMigrations(),
-          fetch("/api/backup/sql-wasm").then((r) => {
+          fetch(withHomarrBasePath("/api/backup/sql-wasm")).then((r) => {
             if (!r.ok) throw new Error("Failed to load SQL WASM binary");
             return r.arrayBuffer();
           }),

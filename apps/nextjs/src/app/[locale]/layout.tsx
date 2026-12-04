@@ -17,6 +17,7 @@ import { ColorSchemeScript } from "@mantine/core";
 import type { DayOfWeek } from "@mantine/dates";
 import { NextIntlClientProvider } from "next-intl";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { env as authEnv } from "@homarr/auth/env";
 import { getRscServerSettingsAsync } from "@homarr/api/server-settings-server";
 import { getRscAssistantAvailabilityAsync } from "@homarr/api/assistant-availability-server";
@@ -66,7 +67,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
     getI18n("metadata"),
   ]);
   const { appName, faviconImageUrl, logoImageUrl } = serverSettings.branding;
-  const logo = logoImageUrl ?? "/logo/logo.png";
+  const logo = withHomarrBasePath(logoImageUrl ?? "/logo/logo.png");
   const favicon = faviconImageUrl ?? logo;
   const description = t("description");
 

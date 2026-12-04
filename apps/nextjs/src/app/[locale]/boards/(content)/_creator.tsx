@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { TRPCError } from "@trpc/server";
 
 import { defaultShouldDehydrateQuery, dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { getRscServerSettingsAsync } from "@homarr/api/server-settings-server";
 import { getQueryClient } from "@homarr/api/server";
 import { IntegrationProvider } from "@homarr/auth/client";
@@ -186,7 +187,7 @@ export const createBoardContentPage = <TParams extends Record<string, unknown>>(
           getI18n("board"),
           getRscServerSettingsAsync(),
         ]);
-        const brandLogo = serverSettings.branding.logoImageUrl ?? "/logo/logo.png";
+        const brandLogo = withHomarrBasePath(serverSettings.branding.logoImageUrl ?? "/logo/logo.png");
         const brandFavicon = serverSettings.branding.faviconImageUrl ?? brandLogo;
         const favicon = !isNullOrWhitespace(board.faviconImageUrl) ? board.faviconImageUrl : brandFavicon;
 

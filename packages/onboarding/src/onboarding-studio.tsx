@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Alert, Button, Center, Paper, Stack, Text, Title } from "@mantine/core";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useI18n } from "@homarr/translation/client";
 import { Link } from "@homarr/ui";
 
@@ -40,7 +41,7 @@ export const OnboardingStudio = (props: OnboardingStudioProps) => {
     }
 
     const controller = new AbortController();
-    void fetch("/api/onboarding/claim", { method: "POST", signal: controller.signal })
+    void fetch(withHomarrBasePath("/api/onboarding/claim"), { method: "POST", signal: controller.signal })
       .then(async (response) => {
         if (response.ok) {
           setClaimState("ready");

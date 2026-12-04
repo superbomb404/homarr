@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { getDefaultLocaleForProxyAsync, getOnboardingStepForProxyAsync } from "@homarr/db/proxy-reader";
 import { localeCookieKey } from "@homarr/definitions/cookie";
 import type { SupportedLanguage } from "@homarr/translation/languages";
@@ -51,7 +52,7 @@ export async function proxy(request: NextRequest) {
   if (!isOnboardingFinished && !isOnboardingAccessRoute) {
     const currentOnboardingStep = await getOnboardingStepDedupedAsync();
     if (currentOnboardingStep !== "finish") {
-      return NextResponse.redirect(new URL("/init", request.url));
+      return NextResponse.redirect(new URL(withHomarrBasePath("/init"), request.url));
     }
 
     isOnboardingFinished = true;

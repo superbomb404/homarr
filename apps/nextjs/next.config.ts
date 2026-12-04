@@ -1,4 +1,5 @@
 // Importing env files here to validate on build
+import { homarrBasePath } from "@homarr/common/base-path";
 import path from "node:path";
 
 import "@homarr/auth/env";
@@ -55,6 +56,8 @@ const mcpConsentContentSecurityPolicy = mcpContentSecurityPolicy.replace(
 );
 
 const nextConfig: NextConfig = {
+  basePath: homarrBasePath,
+  skipTrailingSlashRedirect: Boolean(homarrBasePath),
   allowedDevOrigins: getDevelopmentAllowedOrigins(),
   // Next previews otherwise create agent instruction files in the application
   // directory during development.

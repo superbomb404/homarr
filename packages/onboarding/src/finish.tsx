@@ -4,6 +4,7 @@ import type { MouseEvent as ReactMouseEvent } from "react";
 import { Button, Group, Paper, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconArrowRight, IconBook2, IconSparkles, IconTool } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { createDocumentationLink } from "@homarr/definitions";
 import { useI18n } from "@homarr/translation/client";
 import { Link } from "@homarr/ui";
@@ -50,7 +51,7 @@ export const Finish = ({ environment }: OnboardingStudioProps) => {
         y: (button.top + button.height / 2) / window.innerHeight,
       },
     });
-    window.setTimeout(() => window.location.assign(destination), 450);
+    window.setTimeout(() => window.location.assign(withHomarrBasePath(destination)), 450);
   };
 
   return (

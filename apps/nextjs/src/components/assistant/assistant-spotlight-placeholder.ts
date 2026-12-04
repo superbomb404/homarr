@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useRegisterSpotlightContextResults } from "@homarr/spotlight";
 import { useI18n } from "@homarr/translation/client";
 
@@ -15,7 +16,7 @@ export const useRegisterAssistantSpotlightPlaceholder = (description: string) =>
     () => ({
       id: "homarr-assistant",
       name: t("spotlight"),
-      icon: "/logo/logo.png",
+      icon: withHomarrBasePath("/logo/logo.png"),
       description,
       unavailable: true,
       alwaysVisible: true,

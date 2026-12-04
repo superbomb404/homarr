@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { getRscServerSettingsAsync } from "@homarr/api/server-settings-server";
 
 import { getBrandingAppearance } from "~/theme/branding";
@@ -12,13 +13,13 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const appIcon = branding.logoImageUrl ?? branding.faviconImageUrl;
   const icons: NonNullable<MetadataRoute.Manifest["icons"]> = [
     {
-      src: "/images/pwa/192.maskable.png",
+      src: withHomarrBasePath("/images/pwa/192.maskable.png"),
       sizes: "192x192",
       type: "image/png",
       purpose: "maskable",
     },
     {
-      src: "/images/pwa/512.maskable.png",
+      src: withHomarrBasePath("/images/pwa/512.maskable.png"),
       sizes: "512x512",
       type: "image/png",
       purpose: "maskable",
@@ -27,20 +28,20 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
 
   if (appIcon) {
     icons.unshift({
-      src: appIcon,
+      src: withHomarrBasePath(appIcon),
       sizes: "any",
       purpose: "any",
     });
   } else {
     icons.unshift(
       {
-        src: "/images/pwa/192.maskable.png",
+        src: withHomarrBasePath("/images/pwa/192.maskable.png"),
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/images/pwa/512.maskable.png",
+        src: withHomarrBasePath("/images/pwa/512.maskable.png"),
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
@@ -52,7 +53,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     name: branding.appName,
     short_name: branding.appName,
     description: "Your dashboard for managing your server.",
-    start_url: "/",
+    start_url: withHomarrBasePath("/"),
+    scope: withHomarrBasePath("/"),
     display: "standalone",
     background_color: "#fff",
     theme_color: getBrandingAppearance(branding).primaryColor,

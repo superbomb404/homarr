@@ -9,6 +9,7 @@ import {
   isCustomWidgetHeaderSecretKind,
   getCustomWidgetSecretRequirements,
 } from "@homarr/custom-widgets/core";
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { CustomWidgetSource, CustomWidgetSecretKind } from "@homarr/custom-widgets/core";
 import { IntegrationSourceSelect } from "@homarr/forms-collection/custom-widgets";
 
@@ -36,7 +37,7 @@ export function CustomWidgetConfigurationEntry({ token }: { token: string }) {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    void fetch(`/api/custom-widgets/configuration-request/${encodeURIComponent(token)}`)
+    void fetch(withHomarrBasePath(`/api/custom-widgets/configuration-request/${encodeURIComponent(token)}`))
       .then(async (response) => {
         const body = (await response.json()) as RequestDetails | { error: string };
         if (!response.ok || "error" in body) throw new Error("error" in body ? body.error : t("unavailable"));
@@ -55,7 +56,7 @@ export function CustomWidgetConfigurationEntry({ token }: { token: string }) {
     try {
       let configuration: unknown = { baseUrl, secrets: values };
       if (details?.source.type === "integration") configuration = { integrationId, secrets: {} };
-      const response = await fetch(`/api/custom-widgets/configuration-request/${encodeURIComponent(token)}`, {
+      const response = await fetch(withHomarrBasePath(`/api/custom-widgets/configuration-request/${encodeURIComponent(token)}`), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(configuration),

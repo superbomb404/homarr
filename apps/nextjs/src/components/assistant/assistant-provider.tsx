@@ -27,6 +27,7 @@ import { AssistantChatTransport, useAISDKRuntime } from "@assistant-ui/react-ai-
 import { useCallbackRef } from "@mantine/hooks";
 import { createAssistantStream } from "assistant-stream";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { clientApi, fetchApi } from "@homarr/api/client";
 import { createId } from "@homarr/common";
 import { assistantHomarrProviderTokenHeader } from "@homarr/definitions";
@@ -540,7 +541,7 @@ const AssistantThreadRuntime = () => {
   const transport = useMemo(
     () =>
       new AssistantChatTransport({
-        api: "/api/assistant/chat",
+        api: withHomarrBasePath("/api/assistant/chat"),
         body: getRequestBody,
         fetch: (input, init) => {
           const headers = new Headers(init?.headers);
@@ -998,7 +999,7 @@ const EnabledAssistantProvider = ({
     return {
       id: "homarr-assistant",
       name: t("spotlight"),
-      icon: "/logo/logo.png",
+      icon: withHomarrBasePath("/logo/logo.png"),
       description: providerUnavailable
         ? t("providerQuota.unavailableDescription")
         : canSend

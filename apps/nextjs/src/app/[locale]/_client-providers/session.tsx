@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useRef } from "react";
 import type { PropsWithChildren } from "react";
 import dayjs from "dayjs";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { Session } from "@homarr/auth";
 import { SessionProvider, signIn } from "@homarr/auth/client";
 
@@ -17,7 +18,7 @@ export const AuthProvider = ({ children, session, logoutUrl }: PropsWithChildren
   const logoutRedirectInProgress = useRef(false);
 
   return (
-    <SessionProvider session={session}>
+    <SessionProvider session={session} basePath={withHomarrBasePath("/api/auth")}>
       <AuthContext.Provider value={{ logoutUrl, logoutRedirectInProgress }}>{children}</AuthContext.Provider>
     </SessionProvider>
   );

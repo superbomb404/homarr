@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 
+import { homarrBasePath, withHomarrBasePath } from "@homarr/common/base-path";
 import { createLogger } from "@homarr/core/infrastructure/logs";
 import { db } from "@homarr/db";
 import type { SupportedAuthProvider } from "@homarr/definitions";
@@ -29,7 +30,10 @@ const createCookies = (useSecureCookies: boolean) => {
   const securePrefix = useSecureCookies ? "__Secure-" : "";
   const hostPrefix = useSecureCookies ? "__Host-" : "";
   return {
-    sessionToken: { name: sessionTokenCookieName },
+    sessionToken: {
+      name: sessionTokenCookieName,
+      ...(homarrBasePath ? { options: { path: withHomarrBasePath("/") } } : {}),
+    },
     csrfToken: { name: `${hostPrefix}${prefix}.csrf-token` },
     callbackUrl: { name: `${securePrefix}${prefix}.callback-url` },
     pkceCodeVerifier: { name: `${securePrefix}${prefix}.pkce.cooldown` },
@@ -59,6 +63,7 @@ export const createConfiguration = (
       },
     },
     trustHost: true,
+    basePath: withHomarrBasePath("/api/auth"),
     cookies: createCookies(useSecureCookies),
     adapter,
     providers: filterProviders([
@@ -92,7 +97,7 @@ export const createConfiguration = (
         });
 
         (await cookies()).set(sessionTokenCookieName, sessionToken, {
-          path: "/",
+          path: withHomarrBasePath("/"),
           expires: expires,
           httpOnly: true,
           sameSite: "lax",
@@ -112,8 +117,8 @@ export const createConfiguration = (
       generateSessionToken,
     },
     pages: {
-      signIn: "/auth/login",
-      error: "/auth/login",
+      signIn: withHomarrBasePath("/auth/login"),
+      error: withHomarrBasePath("/auth/login"),
     },
     jwt: {
       // eslint-disable-next-line no-restricted-syntax

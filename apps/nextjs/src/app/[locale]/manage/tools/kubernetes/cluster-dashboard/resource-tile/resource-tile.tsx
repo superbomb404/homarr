@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Card, Group, Text } from "@mantine/core";
 import { IconArrowRight } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { KubernetesLabelResourceType } from "@homarr/definitions";
 import { useI18n } from "@homarr/translation/client";
 import { Link } from "@homarr/ui";
@@ -25,7 +26,7 @@ export function ResourceTile(props: ResourceTileProps) {
       className={classes.cardContainer}
     >
       <Group justify="space-between" wrap="nowrap">
-        <Image src={`/images/kubernetes/${props.label}.svg`} alt={props.label} width={64} height={64} />
+        <Image src={withHomarrBasePath(`/images/kubernetes/${props.label}.svg`)} alt={props.label} width={64} height={64} />
         <Group gap="xs">
           <Text size="xl" fw={700} tt="capitalize">
             {props.count} {tResource(props.label)}

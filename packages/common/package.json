@@ -18,7 +18,8 @@
     "./encryption": "./src/encryption.ts",
     "./client": "./src/client.ts",
     "./env": "./env.ts",
-    "./env-client": "./env-client.ts"
+    "./env-client": "./env-client.ts",
+    "./base-path": "./src/base-path.ts"
   },
   "scripts": {
     "clean": "rm -rf .turbo node_modules",

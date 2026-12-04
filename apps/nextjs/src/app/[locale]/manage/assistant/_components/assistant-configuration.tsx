@@ -40,6 +40,7 @@ import {
   IconWorld,
 } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import type { RouterOutputs } from "@homarr/api";
 import { clientApi } from "@homarr/api/client";
 import {
@@ -62,7 +63,7 @@ type HeaderEntry = { id: number; name: string; value: string };
 type CredentialFlow = "idle" | "remove";
 const ProviderIcon = ({ providerId, size = 20 }: { providerId: AssistantProvider; size?: number }) => {
   if (providerId === "homarr") {
-    return <Image src="/logo/logo.png" alt="" aria-hidden w={size} h={size} fit="contain" />;
+    return <Image src={withHomarrBasePath("/logo/logo.png")} alt="" aria-hidden w={size} h={size} fit="contain" />;
   }
 
   const preset = assistantProviderPresets[providerId];
