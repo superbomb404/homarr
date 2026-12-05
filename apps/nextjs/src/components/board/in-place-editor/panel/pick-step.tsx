@@ -5,6 +5,7 @@ import type { KeyboardEvent } from "react";
 import { Box, Combobox, Group, Loader, Text, TextInput, useCombobox } from "@mantine/core";
 import { IconPlus, IconSearch } from "@tabler/icons-react";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useSession } from "@homarr/auth/client";
 import type { TranslationFunction } from "@homarr/translation";
 import { useI18n } from "@homarr/translation/client";
@@ -141,7 +142,7 @@ export const PickStep = ({ useCatalog, actions, AreaSizeInputs, onKeyDown, flipp
           }
           if (key === createWidgetKey && canCreateWidget && query) {
             window.open(
-              `/manage/custom-widgets/new?${new URLSearchParams({ name: query })}`,
+              withHomarrBasePath(`/manage/custom-widgets/new?${new URLSearchParams({ name: query })}`),
               "_blank",
               "noopener,noreferrer",
             );

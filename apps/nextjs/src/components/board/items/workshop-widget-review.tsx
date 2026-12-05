@@ -2,6 +2,7 @@
 
 import { Alert, Button, Group, Skeleton, Stack, Text } from "@mantine/core";
 
+import { withHomarrBasePath } from "@homarr/common/base-path";
 import { useI18n } from "@homarr/translation/client";
 import { useWorkshopSubmissionQuery } from "@homarr/workshop/backend";
 
@@ -38,7 +39,7 @@ export function WorkshopWidgetReview({ submissionId, onBack, onImported }: Works
             </Stack>
             <Button
               component="a"
-              href={`/manage/custom-widgets/workshop/${encodeURIComponent(submission.id)}`}
+              href={withHomarrBasePath(`/manage/custom-widgets/workshop/${encodeURIComponent(submission.id)}`)}
               target="_blank"
               rel="noopener noreferrer"
               variant="subtle"
